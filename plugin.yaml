@@ -1,0 +1,11 @@
+name: infer
+kind: model-provider
+version: 0.1.0
+description: Infer by Flow7 - GPT, Claude, Gemini and Grok models through one OpenAI-compatible API, with up to four routes per model
+author: Infer by Flow7
+requires_hermes: ">=0.23.0"
+requires_env:
+  - name: INFER_API_KEY
+    description: Infer API key (create one at https://infer.flow7.org/app#/keys)
+    url: https://infer.flow7.org/app#/keys
+    secret: true
