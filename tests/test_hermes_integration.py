@@ -128,7 +128,9 @@ class InsideHermes(unittest.TestCase):
         self.assertNotIn("reasoning_effort", unset)
         self.assertNotIn("reasoning", unset.get("extra_body", {}))
         self.assertEqual(self._wire(reasoning_config={"enabled": True, "effort": "high"})["reasoning_effort"], "high")
-        self.assertEqual(self._wire(reasoning_config={"enabled": False})["reasoning_effort"], "none")
+        # Off sends nothing: Hermes asks for it on its own title requests, and Infer documents no
+        # off switch on this wire.
+        self.assertNotIn("reasoning_effort", self._wire(reasoning_config={"enabled": False}))
 
     def test_session_affinity_and_no_extra_fields(self):
         kwargs = self._wire()

@@ -56,9 +56,10 @@ hermes chat --provider infer -m infer/claude-opus-5-5:low-cost
 - Declares each model's published context window for all of its routes, and tool calling and
   image input (text only on these Low cost routes) for the six above, from the public catalog of
   2026-12-03.
-- Sends a reasoning effort as `reasoning_effort` only when you set one (`--reasoning high`,
-  `/reasoning`, `agent.reasoning_effort`). `none` sends `reasoning_effort: "none"`. With nothing
-  set, no reasoning field is sent and the route's own default applies.
+- Sends a reasoning level as `reasoning_effort` only when you set one (`--reasoning high`,
+  `/reasoning`, `agent.reasoning_effort`). With nothing set, or with reasoning turned off (`none`,
+  which Hermes also asks for on its own title requests), no reasoning field is sent and the
+  route's own default applies: Infer documents no off switch on this wire.
 - Sends the `reasoning_details` record a thinking model returns back on the assistant message, as
   [Infer's docs](https://infer.flow7.org/docs) ask clients to do across tool calls.
 - Sends `relay.session_id`, a hash of the conversation's cache scope, so Infer keeps the

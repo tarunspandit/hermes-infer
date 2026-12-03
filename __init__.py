@@ -13,8 +13,10 @@ What the plugin does:
   image input for the six featured routes, from Infer's public catalog (CATALOG_DATE below).
 * The ``reasoning_details`` record a thinking model returns is sent back on the assistant
   message, as Infer's docs ask clients to do.
-* A reasoning effort is sent as ``reasoning_effort`` only when one is configured. With none
-  configured, no reasoning field is sent and the route's own default applies.
+* A reasoning level is sent as ``reasoning_effort`` only when one is configured. With none
+  configured, or with reasoning turned off (Hermes asks for that on its own title requests), no
+  reasoning field is sent and the route's own default applies: Infer documents no off switch on
+  this wire.
 * A hash of the conversation's cache scope is sent as ``relay.session_id``. Per Infer's docs, the
   session then stays on the same route while that route remains healthy.
 
@@ -110,9 +112,9 @@ FEATURED_MODELS: dict[str, tuple[bool, bool]] = {
 }
 # --- end of generated catalog data ---
 
-# Effort names sent as Chat Completions ``reasoning_effort``. Hermes clamps its own levels to these
-# before the profile sees them; anything else is not sent.
-WIRE_EFFORTS = frozenset({"none", "minimal", "low", "medium", "high", "xhigh", "max"})
+# Reasoning levels sent as Chat Completions ``reasoning_effort``. Hermes clamps its own levels to
+# these before the profile sees them; anything else is not sent.
+WIRE_EFFORTS = frozenset({"minimal", "low", "medium", "high", "xhigh", "max"})
 
 # GET /v1/models also lists image and video generation models. They carry relay.kind and
 # relay.generation, which Hermes' generic chat-model filter does not read.
@@ -158,13 +160,12 @@ def chat_model_ids(payload: Any) -> list[str]:
 def reasoning_effort_for(reasoning_config: Any) -> str | None:
     """The ``reasoning_effort`` to send, or None to send no reasoning field.
 
-    Unset sends nothing, so the route's own default applies. Turning reasoning off sends ``none``.
-    A level is sent as configured when it is one of WIRE_EFFORTS.
+    Unset or turned off sends nothing, so the route's own default applies: Infer documents no off
+    switch on this wire, and ``none`` is not a value it documents. A level is sent as configured
+    when it is one of WIRE_EFFORTS.
     """
-    if not isinstance(reasoning_config, dict):
+    if not isinstance(reasoning_config, dict) or reasoning_config.get("enabled") is False:
         return None
-    if reasoning_config.get("enabled") is False:
-        return "none"
     effort = str(reasoning_config.get("effort") or "").strip().lower()
     return effort if effort in WIRE_EFFORTS else None
 

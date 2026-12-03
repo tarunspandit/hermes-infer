@@ -115,7 +115,8 @@ class RequestExtras(unittest.TestCase):
         self.assertIsNone(plugin.reasoning_effort_for({}))
         self.assertIsNone(plugin.reasoning_effort_for({"enabled": True}))
         self.assertIsNone(plugin.reasoning_effort_for({"enabled": True, "effort": "ultra"}))
-        self.assertEqual(plugin.reasoning_effort_for({"enabled": False}), "none")
+        self.assertIsNone(plugin.reasoning_effort_for({"enabled": False}))
+        self.assertIsNone(plugin.reasoning_effort_for({"enabled": False, "effort": "none"}))
         self.assertEqual(plugin.reasoning_effort_for({"enabled": True, "effort": "High"}), "high")
 
     def test_extras(self):
