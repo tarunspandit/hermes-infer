@@ -24,7 +24,7 @@ Requires Hermes 0.23.0 or newer.
 
 ## Configure
 
-1. Create an account at [infer.flow7.org](https://infer.flow7.org), create an API key on the
+1. [Create an account](https://infer.flow7.org/signup), create an API key on the
    [API keys](https://infer.flow7.org/app#/keys) page, and add wallet credit (every top-up is $5
    or more).
 2. Give Hermes the key: pick **Infer** in `hermes model`, or set `INFER_API_KEY` in your
